@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard | GigSpace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+     * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('assets/office2.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header {
+      background: transparent;
+      background-color: #44444450;
+      color: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .dashboard-container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    .search-section {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    .search-bar {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .search-bar input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .search-bar button {
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      padding: 0 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+    .search-bar button:hover {
+      background-color: #3a7bc8;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .filter-group {
+      flex: 1;
+      min-width: 200px;
+    }
+    .filter-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #555;
+    }
+    .filter-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .jobs-section h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+    }
+    .job-card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .job-card:hover {
+      transform: translateY(-5px);
+    }
+    .job-header {
+      padding: 15px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .job-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #4a90e2;
+    }
+    .job-company {
+      color: #666;
+      font-size: 14px;
+    }
+    .job-price {
+      font-weight: 600;
+      color: #28a745;
+    }
+    .job-body {
+      padding: 15px;
+    }
+    .job-description {
+      color: #555;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+    .job-meta {
+      display: flex;
+      justify-content: space-between;
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 15px;
+    }
+    .job-tag {
+      display: inline-block;
+      background-color: #e8f1ff;
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+      color: #4a90e2;
+    }
+    .apply-btn {
+      width: 100%;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+    .apply-btn:hover {
+      background-color: #3a7bc8;
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+      gap: 10px;
+    }
+    .pagination button {
+      background-color: white;
+      border: 1px solid #ddd;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .pagination button.active {
+      background-color: #4a90e2;
+      color: white;
+      border-color: #4a90e2;
+    }
+    .pagination button:hover:not(.active) {
+      background-color: #f0f0f0;
+    }
+    .no-jobs {
+      text-align: center;
+      padding: 40px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .no-jobs h3 {
+      margin-bottom: 10px;
+      color: #666;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 id="logoLink">GigSpace</h1>
+      <nav>
+        <a href="profile.html">Profile</a>
+        <a href="#" id="logoutBtn">Logout</a>
+        <a href="Analysis.html">Analysis</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+    <section class="search-section">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search for jobs...">
+        <button id="searchBtn">Search</button>
+      </div>
+      <div class="filters">
+        <div class="filter-group">
+          <label for="categoryFilter">Category</label>
+          <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="development">Web Development</option>
+            <option value="design">Graphic Design</option>
+            <option value="writing">Content Writing</option>
+            <option value="marketing">Digital Marketing</option>
+            <option value="data">Data Analysis</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="priceFilter">Budget</label>
+          <select id="priceFilter">
+            <option value="">Any Budget</option>
+            <option value="low">$0 - $100</option>
+            <option value="medium">$100 - $500</option>
+            <option value="high">$500+</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="dateFilter">Date Posted</label>
+          <select id="dateFilter">
+            <option value="">Any Time</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="jobs-section">
+      <h2>Available Jobs</h2>
+      <div id="jobsGrid" class="jobs-grid">
+        <!-- Jobs will be injected here -->
+      </div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+  </div>
+
+  <script>
+    const sampleJobs = [
+      {
+        id: 1,
+        title: "Frontend React Developer",
+        company: "TechCorp",
+        price: "$500",
+        description: "Looking for an experienced React developer to build a responsive dashboard for our SaaS product.",
+        location: "Remote",
+        date: "2025-04-20",
+        tags: ["React", "JavaScript", "CSS"],
+        category: "development"
+      },
+      {
+        id: 2,
+        title: "Logo Design for Startup",
+        company: "GreenInnovate",
+        price: "$200",
+        description: "Need a creative designer to create a modern logo for our eco-friendly tech startup.",
+        location: "Remote",
+        date: "2025-04-22",
+        tags: ["Logo Design", "Illustrator", "Branding"],
+        category: "design"
+      },
+      {
+        id: 3,
+        title: "Content Writer for Blog",
+        company: "HealthHub",
+        price: "$150",
+        description: "We need a health and wellness content writer to create engaging blog posts on various topics.",
+        location: "Remote",
+        date: "2025-04-18",
+        tags: ["Content Writing", "SEO", "Health"],
+        category: "writing"
+      },
+      {
+        id: 4,
+        title: "SEO Specialist Needed",
+        company: "OnlineRetail",
+        price: "$350",
+        description: "Looking for an SEO expert to improve our website's ranking and visibility.",
+        location: "Remote",
+        date: "2025-04-23",
+        tags: ["SEO", "Google Analytics", "Keyword Research"],
+        category: "marketing"
+      },
+      {
+        id: 5,
+        title: "Data Analysis for E-commerce",
+        company: "ShopNow",
+        price: "$600",
+        description: "Need a data analyst to help us understand customer behavior and optimize our sales funnel.",
+        location: "Remote",
+        date: "2025-04-19",
+        tags: ["Data Analysis", "Python", "Excel"],
+        category: "data"
+      },
+      {
+        id: 6,
+        title: "WordPress Website Development",
+        company: "LocalBusiness",
+        price: "$300",
+        description: "Need help creating a WordPress website for a local restaurant with online ordering capabilities.",
+        location: "Remote",
+        date: "2025-04-21",
+        tags: ["WordPress", "PHP", "Web Development"],
+        category: "development"
+      },
+      {
+        id: 7,
+        title: "Social Media Marketing Campaign",
+        company: "FashionBrand",
+        price: "$450",
+        description: "Looking for a social media expert to create and manage a campaign for our new summer collection.",
+        location: "Remote",
+        date: "2025-04-17",
+        tags: ["Social Media", "Facebook Ads", "Instagram"],
+        category: "marketing"
+      },
+      {
+        id: 8,
+        title: "Mobile App UI Design",
+        company: "AppStartup",
+        price: "$800",
+        description: "Need a UI designer to create user-friendly interfaces for our new iOS and Android fitness app.",
+        location: "Remote",
+        date: "2025-04-24",
+        tags: ["UI Design", "Mobile", "Figma"],
+        category: "design"
+      }
+    ];
+
+    const jobsGrid = document.getElementById("jobsGrid");
+
+    // Populate localStorage if not already populated
+    if (!localStorage.getItem("gigspaceJobs")) {
+      localStorage.setItem("gigspaceJobs", JSON.stringify(sampleJobs));
+    }
+
+    const jobs = JSON.parse(localStorage.getItem("gigspaceJobs"));
+
+    function displayJobs() {
+      jobsGrid.innerHTML = "";
+      jobs.forEach((job) => {
+        const jobCard = document.createElement("div");
+        jobCard.className = "job-card";
+
+        const formattedDate = new Date(job.date).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        });
+
+        jobCard.innerHTML = `
+          <div class="job-header">
+            <div>
+              <div class="job-title">${job.title}</div>
+              <div class="job-company">${job.company}</div>
+            </div>
+            <div class="job-price">${job.price}</div>
+          </div>
+          <div class="job-body">
+            <p class="job-description">${job.description}</p>
+            <div class="job-meta">
+              <span>${job.location}</span>
+              <span>Posted: ${formattedDate}</span>
+            </div>
+            <div class="job-tags">
+              ${job.tags.map(tag => `<span class="job-tag">${tag}</span>`).join('')}
+            </div>
+            <button class="apply-btn" data-id="${job.id}">Apply Now</button>
+          </div>
+        `;
+        jobsGrid.appendChild(jobCard);
+      });
+    }
+
+    // Check if logged in
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+      window.location.href = "login.html";
+    }
+
+    // Handle logout
+    document.getElementById("logoutBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.removeItem("user");
+      window.location.href = "login.html";
+    });
+
+    // Load jobs on page load
+    document.addEventListener("DOMContentLoaded", () => {
+      displayJobs();
+    });
+  </script>
+</body>
+</html>

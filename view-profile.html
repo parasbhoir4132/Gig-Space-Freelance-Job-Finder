@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile | GigSpace</title>
+  <link rel="stylesheet" href="profile.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    .profile-container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      font-family: 'Poppins', sans-serif;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+    .profile-detail {
+      margin-bottom: 20px;
+    }
+    .profile-detail strong {
+      display: inline-block;
+      width: 120px;
+      color: #555;
+    }
+    #logoutBtn {
+      display: block;
+      margin: 30px auto 0;
+      padding: 10px 20px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    #logoutBtn:hover {
+      background: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-container">
+    <h1>My Profile</h1>
+    <div class="profile-detail"><strong>Full Name:</strong> <span id="profileName"></span></div>
+    <div class="profile-detail"><strong>Email:</strong> <span id="profileEmail"></span></div>
+    <div class="profile-detail"><strong>Skills:</strong> <span id="profileSkills"></span></div>
+    
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <script>
+    const storedUser = JSON.parse(localStorage.getItem('user'));
+
+    if (!storedUser) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('profileName').textContent = storedUser.name;
+      document.getElementById('profileEmail').textContent = storedUser.email;
+      document.getElementById('profileSkills').textContent = storedUser.skills || "Not specified";
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>
